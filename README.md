@@ -21,15 +21,26 @@ Primary remotes are usually under **`Project-GreenGuard`**:
 
 See **[REMAINING_WORK.md](./REMAINING_WORK.md)** for optional / future scope only.
 
-## Production smoke check
+## Production checks
 
-Point **`FORESTSHIELD_API_BASE`** at your API Gateway URL (stage path ending in **`/api`**, no trailing slash), then run:
+**Full suite** (all dashboard API routes, JSON shape, CORS on GET, optional AWS Lambda/IoT/alarms, frontend build, Terraform validate):
 
 ```bash
+export FORESTSHIELD_API_BASE="https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod/api"
+export AWS_PROFILE=GreenGuard   # optional
+./scripts/verify-production.sh
+```
+
+**Lightweight poll** (`/sensors` + `/nasa-fires` only):
+
+```bash
+export FORESTSHIELD_API_BASE="https://YOUR_API_ID.execute-api.us-east-1.amazonaws.com/prod/api"
 ./scripts/check-prod-health.sh
 ```
 
-Optional: **`FORESTSHIELD_INTERVAL_SEC`** (default 30), **`FORESTSHIELD_MAX_ATTEMPTS`** (default 0 = loop until success).
+Optional for the poll script: **`FORESTSHIELD_INTERVAL_SEC`** (default 30), **`FORESTSHIELD_MAX_ATTEMPTS`** (default 0 = loop until success).
+
+Details: **[forestshield/docs/PRODUCTION_VERIFICATION.md](./forestshield/docs/PRODUCTION_VERIFICATION.md)**.
 
 ## Pull requests
 
